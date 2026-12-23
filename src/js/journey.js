@@ -17,9 +17,10 @@
   const $ = sel => document.querySelector(sel);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   // Flags: public/flags/<code>.png if present, otherwise the open-source
-  // flag-icons SVG for that ISO code — so a new country only needs `flag: "jp"`.
+  // flag-icons SVG (MIT, copied into public/flags/svg/) — so a new country only
+  // needs `flag: "jp"`. Everything is local: works offline, no third-party requests.
   const flagUrl = (code) => `public/flags/${code}.png`;
-  const FLAG_FALLBACK = (code) => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${code}.svg`;
+  const FLAG_FALLBACK = (code) => `public/flags/svg/${code}.svg`;
   function flagImg(code, cls) {
     const f = new Image();
     if (cls) f.className = cls;
